@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Priyanshi 💖</title>
+
+<style>
+body{
+margin:0;
+font-family:sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:black;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.box{
+padding:30px;
+border-radius:20px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+}
+
+button{
+padding:12px 25px;
+margin-top:20px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+background:#ff4d6d;
+color:white;
+}
+
+.glitch{
+animation:glitch 0.2s infinite;
+}
+
+@keyframes glitch{
+0%{transform:translate(2px,0);}
+25%{transform:translate(-2px,2px);}
+50%{transform:translate(2px,-2px);}
+75%{transform:translate(-2px,0);}
+100%{transform:translate(0,0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="main">
+<h1>Hey Priyanshi 💖</h1>
+<p>I wrote something special for you...</p>
+<button onclick="start()">Open ❤️</button>
+</div>
+
+<!-- Sounds -->
+<audio id="bgm" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3"></audio>
+<audio id="laugh" src="https://www.soundjay.com/human/sounds/laugh-1.mp3"></audio>
+
+<script>
+
+function start(){
+document.getElementById("bgm").play();
+
+document.getElementById("main").innerHTML=`
+<h2>Loading Love Message...</h2>
+<p id="load">0%</p>
+`;
+
+let p=0;
+let i=setInterval(()=>{
+p+=4;
+document.getElementById("load").innerText=p+"%";
+
+if(p>=100){
+clearInterval(i);
+showLove();
+}
+},100);
+}
+
+function showLove(){
+document.getElementById("main").innerHTML=`
+<h2>I need to tell you something...</h2>
+<p>From the moment I met you 💖</p>
+<button onclick="glitch()">Continue...</button>
+`;
+}
+
+function glitch(){
+document.body.classList.add("glitch");
+
+setTimeout(()=>{
+document.body.classList.remove("glitch");
+showTrap();
+},1500);
+}
+
+function showTrap(){
+document.getElementById("main").innerHTML=`
+<h2>Do you love me? 😏</h2>
+<button onclick="finalPrank()">Yes ❤️</button>
+<button id="no">No 🙈</button>
+`;
+
+let no=document.getElementById("no");
+
+no.addEventListener("mouseover",()=>{
+no.style.position="absolute";
+no.style.left=Math.random()*80+"vw";
+no.style.top=Math.random()*80+"vh";
+});
+}
+
+function finalPrank(){
+document.body.innerHTML=`
+<h1 style="font-size:3rem;">APRIL FOOL 😜</h1>
+<p>Got you 😂💖</p>
+`;
+
+document.getElementById("laugh").play();
+}
+
+</script>
+
+</body>
+</html>
